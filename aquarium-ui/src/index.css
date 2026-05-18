@@ -1,0 +1,214 @@
+:root {
+  /* Ocean Palette */
+  --ocean-top: #00d2ff;
+  --ocean-bottom: #3a7bd5;
+  --abyss: #011b33;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-glow: rgba(255, 255, 255, 0.4);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(circle at 50% 0%, var(--ocean-top) 0%, var(--ocean-bottom) 50%, var(--abyss) 100%);
+  overflow: hidden;
+  color: white;
+}
+
+.aquarium-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: url('/water-bg.png') no-repeat center bottom;
+  background-size: cover;
+  overflow: hidden;
+}
+
+/* Sunrays Effect */
+.sunrays {
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: repeating-linear-gradient(15deg,
+      transparent 0%,
+      transparent 10%,
+      rgba(255, 255, 255, 0.05) 10%,
+      rgba(255, 255, 255, 0.05) 15%);
+  animation: sway 20s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes sway {
+  0% {
+    transform: translateX(-10%) rotate(0deg);
+  }
+
+  100% {
+    transform: translateX(10%) rotate(5deg);
+  }
+}
+
+/* Premium HUD */
+.hud-container {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  gap: 16px;
+  z-index: 50;
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hud-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px 0 var(--glass-glow);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.icon-gold {
+  color: #FFD700;
+  filter: drop-shadow(0 0 5px #FFD700);
+}
+
+.icon-gem {
+  color: #00CED1;
+  filter: drop-shadow(0 0 5px #00CED1);
+}
+
+.icon-heart {
+  color: #FF69B4;
+  filter: drop-shadow(0 0 5px #FF69B4);
+}
+
+.icon-pearl {
+  color: #E6E6FA;
+  filter: drop-shadow(0 0 5px #E6E6FA);
+}
+
+/* Action Bar */
+.action-bar {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  padding: 15px 30px;
+  border-radius: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: white;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 210, 255, 0.4);
+  border-color: rgba(0, 210, 255, 0.6);
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.action-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.action-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Fish Entity Styling */
+.fish-entity {
+  position: absolute;
+  filter: drop-shadow(0px 15px 10px rgba(0, 0, 0, 0.4));
+  z-index: 10;
+  will-change: transform;
+}
+
+/* Bubbles */
+.bubble {
+  position: absolute;
+  bottom: -20px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1) 60%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+  animation: rise linear infinite;
+  z-index: 5;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-120vh) translateX(20px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Food Particle */
+.food-particle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: url('/fish-food.png') no-repeat center center;
+  background-size: contain;
+  z-index: 8;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
